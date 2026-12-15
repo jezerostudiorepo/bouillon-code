@@ -1,0 +1,111 @@
+
+
+
+Source
+= _ ssv:SpaceSepValues !. { return ssv; }
+
+
+
+_
+= [ \t\r\n]*
+
+
+
+SpaceSepValues
+= Element*
+
+
+Element
+= ElementNoSet
+/ SetForm
+
+
+ElementNoSet
+= String
+/ Number
+/ Identifier
+/ MetaSetForm
+/ HemiSquareForm
+/ ExpressionForm
+
+
+SetForm
+= '{' _ DataPart:SpaceSepValues _ '}' _ {
+	return {
+    	Type: "Collection",
+        MetaPart: [],
+        DataPart
+    };
+}
+
+MetaSetForm
+= '#' _ MetaPart:ElementNoSet* _ '{' _ DataPart:SpaceSepValues _ '}' _  ![:{] {
+	return {
+    	Type: "Collection",
+        MetaPart,
+        DataPart
+    };
+}
+
+ExpressionForm
+= '#' _ MetaPart:SpaceSepValues _ ':' _ DataPart:SpaceSepValues _ ('.'/',') _ {
+	return {
+    	Type: "Collection",
+        MetaPart,
+        DataPart
+    };
+}
+
+HemiSquareForm
+= '[' _ MetaPart:SpaceSepValues _ '|' _ DataPart:SpaceSepValues _ ']' _ {
+	return {
+    	Type: "Collection",
+        MetaPart,
+        DataPart
+    };
+}
+
+
+
+String
+= '"' Value:StringContent '"' _ {
+
+	return {
+    	Type: "String",
+    	Value,
+        
+    };
+}
+
+
+StringContent
+= Characters:StringChar* { return Characters.join(''); }
+
+
+StringChar
+= [^\\"]
+/ '\\' c:[\\"] { return c; }
+
+
+Number
+= '-'? ("Infinity" / ( [0-9]+ ('.' [0-9]+)? ([eE] [+-]? [0-9]+)? )) ![^" \t\r\n\[\](){}:#|.,] _ {
+
+	return {
+    	Type: "Number",
+        Value: parseFloat(text())
+    }
+}
+
+
+Identifier
+= Name:[^" \t\r\n\[\](){}:#|.,]+ _ {
+	return {
+    	Type: "String",
+        Value: text().trim()
+    };
+}
+
+
+
+
+
