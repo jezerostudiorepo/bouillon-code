@@ -59,8 +59,8 @@ The 4 base syntaxes are:
     { data }
 ```
 
-- **Short form**
-    - The shortest syntax `{ data }` is best used when we have nothing to say about "meta", and no use of anything from it: we don't even mention it. It's our everyday "short form".
+- **Set form**
+    - The shortest syntax `{ data }` is best used when we have nothing to say about "meta", and no use of anything from it: we don't even mention it. It's our everyday "set form".
 
 - **Block form**
     - Then we have the `[ meta | data ]` symmetric "block form", for situations where there's a lot of meta, or for inline tagging.
