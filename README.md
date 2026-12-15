@@ -33,6 +33,10 @@ Equality treats a number and its string representation as being the same value, 
 
 
 
+But I'm lying a little here, because in reality our collections are more than regular sets. Our `Collection` type is a set, extended with another associated set called "meta" (and we call the main set "data"). However, in order to keep things interesting, the entire BouillonCode language uses exclusively the main "data" set, in all its built-in vocabulary. The "meta" set is simply available to the user-programmer, for any purpose.
+
+So for this project, we went with **4 regular ways to express the same** thing:
+
 ```
     { 2 4 6 8 + }
 
@@ -43,6 +47,7 @@ Equality treats a number and its string representation as being the same value, 
     #{ 2 4 6 8 + }
 ```
 
+The 4 base syntaxes are:
 
 ```
     [ meta | data ]
@@ -53,6 +58,20 @@ Equality treats a number and its string representation as being the same value, 
 
     { data }
 ```
+
+- **Short form**
+    - The shortest syntax `{ data }` is best used when we have nothing to say about "meta", and no use of anything from it: we don't even mention it. It's our everyday "short form".
+
+- **Block form**
+    - Then we have the `[ meta | data ]` symmetric "block form", for situations where there's a lot of meta, or for inline tagging.
+
+- **Line form**
+    - The `# meta : data.` syntax is a "line form" designed for textual one-liners, bullet lists, etc. A comma `,` can also be used as terminator.
+
+- **Section form**
+    - Finally, there's a `# meta { data }` syntax called "section form" because it looks like the infamous child of a markdown section and a C function.
+
+
 
 
 
@@ -151,7 +170,7 @@ And thus, this is how we can associate parameters and arguments in a world of se
 
             "But our DIR can also take wild data like texts and numbers floating around, and of course any nested collection structure you'd want."
 
-            { example-of nest}
+            { example-of nest }
         }
     }
 }
