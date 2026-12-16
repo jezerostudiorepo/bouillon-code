@@ -33,7 +33,7 @@ Equality treats a number and its string representation as being the same value, 
 
 Using sets for everything, we're essentially forcing ourselves to work with one hand tied behind our backs. Why would we do that?
 
-- **The most immediate challenge** is simple to describe: in an s-expression or a typical function call, for example, items or arguments are easily identifiable by position, by their index. Many languages also have syntaxes to pass the parameter/argument association as a k/v dictionary (which you can do manually in most languages anyway), generally when there's a lot of settings, most of which will be left to their default value. In a set, of course, there is no ordering, no list syntax or dictionary syntax... no nothing, so we need something else for that. _For more details, see the trick at [Collection nests](#collection-nests-✘-the-trick)_.
+- **The most immediate challenge** is simple to describe: in an s-expression or a typical function call, for example, items or arguments are easily identifiable by position, by their index. Many languages also have syntaxes to pass the parameter/argument association as a k/v dictionary (which you can do manually in most languages anyway), generally when there's a lot of settings, most of which will be left to their default value. In a set, of course, there is no ordering, no list syntax or dictionary syntax... no nothing, so we need something else for that. _For more details, see the trick at [Collection nests](#collection-nests-the-trick)_.
 
 - **The expected benefit** would be, if it goes well, to obtain a programming environment in which we'd never have to "wire" things up: a library or module import, in BouillonCode, should be a simple code we drop somewhere in our casserole, to add functionalities here and there as needed. I believe the language will probably feel clunky on simple low-level things, e.g. `{ n { < 2 } }`, and more in its element when a high-level situation needs to be created, described, and animated, e.g. `{ I'm home }`.
 
@@ -81,11 +81,9 @@ The 4 base syntaxes are:
 
 
 
-## Collection nests (✘ the trick)
+## Collection nests (the trick)
 
-
-
-Nesting collections lets us do what sets alone can't: thanks to collection nests, a function can associate correctly the call arguments to its parameters.
+✘ Nesting collections lets us do what sets alone can't: thanks to collection nests, a function can associate correctly the call arguments to its parameters.
 
 For example, in the factorial mock-up below, we want to test whether `n < 2` or not. We're doing:
 - Put the operator `<` and its right-side operand `2` in a collection A `{ < 2 }`.
@@ -100,7 +98,7 @@ For example, in the factorial mock-up below, we want to test whether `n < 2` or 
 
 
 
-## Fall-through parameter/argument associations
+## Fallthrough parameter/argument associations
 
 
 
