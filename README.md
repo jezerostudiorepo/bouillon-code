@@ -7,7 +7,7 @@
 
 ## Overview
 
-_Dear reader, **BouillonCode** is a language that uses a data set, where many concatenative languages use a data stack. AFAIK BouillonCode is the only language that does this. If there is another language based on this "trick" somewhere, I'd love to hear about any experiment that might have been conducted! Enjoy!_
+_Dear reader, **BouillonCode** is a language that uses a data set, where many concatenative languages use a data stack. AFAIK BouillonCode is the only language that does this, but if there is another language based on this "trick" somewhere, I'd love to hear about any experiment that might have been conducted! Enjoy!_
 
 In BouillonCode, everything is either a number, a string, or a collection (a set).
 
@@ -31,72 +31,74 @@ Equality treats a number and its string representation as being the same value, 
 
 ## Rationale
 
-Using sets for everything, we're essentially forcing ourselves to work with one hand tied behind our backs. Why would we do that?
+By using sets for everything, we're essentially forcing ourselves to work with one hand tied behind our backs. Why would we do that?
 
-- **The most immediate challenge** is to identify items or arguments, but not by position or index, and not by key, since we're working with a set. _For more details, see the trick at [Collection nests](#collection-nests-the-trick)_.
+- **The most immediate challenge** is to keep being able to identify items or arguments, but not by position or index, and not by key, since we're working with a set. _For more details, see [collection nests](#collection-nests-the-trick)_.
 
-- **The expected benefit** is a programming environment things never need to be wired-up: in BouillonCode, everything from the humble addition to a module import, is a simple drop-in, somewhere in our casserole, to add functionalities where needed.
+- **The expected benefit** is a programming environment where things never need to be wired-up: from the humble addition to a full module import, **everything should be a simple drop-in**, somewhere in the casserole, to add functionalities where needed.
 
 > The language will probably feel clunky on simple low-level things, e.g. `{ n { < 2 } }`, and more in its element when a high-level situation needs to be created, described, and animated, e.g. `{ I'm home }`.
 
 
 
-## Basic syntax equivalences
+## Basic syntax equivalencies
 
-In reality our collections are more than regular sets. Our `Collection` type is a set extended with another associated set called "meta" (and we call the main set "data"). A pair of sets.
+In reality our `collection` type is a "normal" set, extended with an associated secondary set called "meta" (while we call the main set "data"). A pair of sets, "meta" and "data".
 
-However, in order to keep things interesting, the entire BouillonCode language uses exclusively the main "data" set, in all its built-in vocabulary. The "meta" set is only available to the user-programmer, for any purpose (or fun), and maybe also to justify the usage of a name like "collections", just because I found the word "set" awful in a language's name. Usage of "meta" is entirely optional, and outside the language itself.
+However, the entire BouillonCode runtime and builtin vocabulary rely exclusively on the main "data" set, while using the "meta" set remains totally optional. After all, it wouldn't be a language based on sets if the base type was not the regular Set type.
 
-Anyway for this project, we went with **4 regular ways to express the same** thing:
+Without philosophishing too much, the "meta" secondary set exists because it makes sense. The meta part of a collection is userland, by definition. If BouillonCode itself is meant to stay a tool, then it shouldn't know anything "meta". Data might know `650`. Meta might add `[ Milk Litre | 650 ]`.
+
+Of course, reading and writing the meta part of a collection is very easy from user code. For this project, we went with **4 regular ways to express the same** thing:
 
 ```
     { 2 4 6 8 + }
 
-    [| 2 4 6 8 + ]
+    #{ 2 4 6 8 + }
 
     #: 2 4 6 8 + .
 
-    #{ 2 4 6 8 + }
+    [| 2 4 6 8 + ]
 ```
 
 The 4 base syntaxes are:
 
 ```
-    [ meta | data ]
-
-    # meta : data .
+    { data }
 
     # meta { data }
 
-    { data }
+    # meta : data .
+
+    [ meta | data ]
 ```
 
 - **Set form** - The shortest syntax `{ data }` is best used when we have nothing to say about "meta", and no use of anything from it: we don't even mention it. It's our everyday short "set form".
 
-- **Block form** - Then we have the emblematic `[ meta | data ]` "block form", for situations where there's a lot of meta, or, on the contrary, for lightweight inline tagging.
+- **Section form** - Then, we have a pretty nice `# meta { data }` syntax called "section form" because it looks like the infamous progeny of a Markdown section and a C function.
 
-- **Line form** - The `# meta : data.` syntax is a "line form" designed for textual one-liners, bullet lists, etc. A comma `,` can also be used as terminator.
+- **Line form** - The `# meta : data.` syntax is a "line form" designed for textual one-liners, bullet lists, etc. A comma `,` can also be used as terminator instead of a period `.` without changing the meaning of the code.
 
-- **Section form** - Finally, there's a `# meta { data }` syntax called "section form" because it looks like the infamous child of a markdown section and a C function.
-
-
+- **Block form** - Finally we have the emblematic `[ meta | data ]` "block form", for situations of symmetry, situations where there's just a lot of meta, or, on the contrary, for lightweight inline tagging.
 
 
 
-## Collection nests (the trick)
 
-✘ Nesting collections lets us do what sets alone can't: thanks to collection nests, a function can associate correctly the call arguments to its parameters.
 
-For example, in the factorial mock-up below, we want to test whether `n < 2` or not. We're doing:
-- Put the operator `<` and its right-side operand `2` in a collection A `{ < 2 }`.
-- Put that collection A and the left-side operand `n` in a collection B `{ n { < 2 }}`.
-- Put that collection B where we want the boolean result to appear.
+## Collection nests
+
+✘ Nesting collections lets us do what sets alone can't: thanks to collection nests, a function can associate correctly the call arguments to its own parameters.
 
 ```
 { < 2 }
 { n { < 2 } }
 { n { < 2 } } false
 ```
+
+For example, in the factorial mock-up below, we want to test whether `n < 2` or not. We're doing:
+- Put the operator `<` and its right-side operand `2` in a collection A `{ < 2 }`.
+- Put that collection A and the left-side operand `n` in a collection B `{ n { < 2 }}`.
+- Put that collection B where we want the boolean result to appear.
 
 
 
