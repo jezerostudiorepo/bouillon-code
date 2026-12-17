@@ -43,9 +43,9 @@ By using sets for everything, we're essentially forcing ourselves to work with o
 
 ## Basic syntax equivalencies
 
-In reality our `collection` type is extended with an associated secondary set called "meta" (while we call the main set "data"), that can be used for any purpose or fun.
+In reality our `collection` type is extended with an associated secondary set called "meta" (while we call the main set "data"), that can be used for any purpose or fun. A secondary `meta` set and a main `data` set.
 
-However to keep things interesting, the BouillonCode runtime and builtin vocabulary both rely exclusively on the main "data" set of a collection, while usage of the "meta" secondary set stays optional. After all, it wouldn't be a language based on sets if the base type needed to be more than a regular Set type.
+However to keep things interesting, the BouillonCode runtime and builtin vocabulary both rely exclusively on the main `data` set of a collection, while usage of the `meta` secondary set stays optional. After all, it wouldn't be a language based on sets if the base type needed to be more than a regular Set type.
 
 Without philosophishing too much, the "meta" secondary set exists because it makes sense. The meta part of a collection is userland, by definition. If BouillonCode itself is meant to stay a tool, then it shouldn't know anything "meta". Data might know `650`. Meta might add `[ Milk Litre | 650 ]`.
 
