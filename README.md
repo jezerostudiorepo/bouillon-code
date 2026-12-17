@@ -152,9 +152,7 @@ In such a case, the `function` will gather its arguments one by one, in order. T
     argument-4
 }
 
-{
-    function-argument-1-2-3-4
-}
+function-argument-1-2-3-4
 
 call-return-values
 
