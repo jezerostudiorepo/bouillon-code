@@ -211,9 +211,9 @@ An atom can be a string or a number but in both cases, the atom is the expressio
 
 There's no other syntactic element or construct that would represent an identifier, possibly naming a variable or a class, for example.
 
-No, here in BouillonCode, everything is a string. We just don't need double-quotes around an atom if it does not contain any whitespace character. But with or without double-quotes, every atomic thing is a string (that can sometimes be interpreted as a number).
+No, here everything is a string. We just don't need double-quotes around an atom if it does not contain any whitespace character. But with or without double-quotes, every "atomic thing" is still a string (that can sometimes be interpreted as a number).
 
-So there's no namespace to speak of. Instead, it's very close to string-rewriting systems: when an atom is emitted, if it matches an entry in the universe, the atom is transparently replaced with its definition, and a new search is performed, until the value is stable.
+So there's no namespace to speak of. Instead, it's very close to string-rewriting systems: when an atom is emitted, if it matches an entry in the universe, it is immediately replaced with its definition, and a new search is performed, until the value is stable or a loop occurs.
 
 
 
