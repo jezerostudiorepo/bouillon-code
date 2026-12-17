@@ -131,7 +131,7 @@ In such a case, the `function` will gather its arguments one by one, in order. T
 {
     {
         {
-            function-argument-1
+            function-args-1
             argument-2
         }
         argument-3
@@ -141,18 +141,18 @@ In such a case, the `function` will gather its arguments one by one, in order. T
 
 {
     {
-        function-argument-1-2
+        function-args-1-2
         argument-3
     }
     argument-4
 }
 
 {
-    function-argument-1-2-3
+    function-args-1-2-3
     argument-4
 }
 
-function-argument-1-2-3-4
+function-args-1-2-3-4
 
 call-return-values
 
