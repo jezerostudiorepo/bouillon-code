@@ -3,11 +3,11 @@
 
 # _# Bouillon`{Code}`_
 
+> _Dear reader, **BouillonCode** is a language that uses a data set, where many concatenative languages use a data stack. AFAIK BouillonCode is the only language that does this, but if there is another language based on this "trick" somewhere, I'd love to hear about any experiment that might have been conducted! Enjoy!_
+
 
 
 ## Overview
-
-_Dear reader, **BouillonCode** is a language that uses a data set, where many concatenative languages use a data stack. AFAIK BouillonCode is the only language that does this, but if there is another language based on this "trick" somewhere, I'd love to hear about any experiment that might have been conducted! Enjoy!_
 
 In BouillonCode, everything is either a number, a string, or a collection (a set).
 
@@ -35,7 +35,7 @@ By using sets for everything, we're essentially forcing ourselves to work with o
 
 - **The most immediate challenge** is to keep being able to identify items or arguments, but not by position or index, and not by key, since we're working with a set. _For more details, see [collection nests](#collection-nests-the-trick)_.
 
-- **The expected benefit** is a programming environment where things never need to be wired-up: from the humble addition to a full module import, **everything should be a simple drop-in**, somewhere in the casserole, to add functionalities where needed.
+- **The expected benefit** is a programming environment where things never need to be "wired-up": from the humble addition to the full module import system, **everything is a simple BouillonCode thrown somewhere in the casserole**, to add functionalities where needed.
 
 > The language will probably feel clunky on simple low-level things, e.g. `{ n { < 2 } }`, and more in its element when a high-level situation needs to be created, described, and animated, e.g. `{ I'm home }`.
 
@@ -97,7 +97,7 @@ The 4 base syntaxes are:
 
 For example, in the factorial mock-up below, we want to test whether `n < 2` or not. We're doing:
 - Put the operator `<` and its right-side operand `2` in a collection A `{ < 2 }`.
-- Put that collection A and the left-side operand `n` in a collection B `{ n { < 2 }}`.
+- Put that collection A and the left-side operand `n` in a collection B `{ n { < 2 } }`.
 - Put that collection B where we want the boolean result to appear.
 
 
@@ -139,7 +139,21 @@ In such a case, the `function` will gather its arguments one by one, in order. T
     argument-4
 }
 
-"...etc."
+{
+    {
+        function-argument-1-2
+        argument-3
+    }
+    argument-4
+}
+
+{
+    function-argument-1-2-3
+    argument-4
+}
+
+call-return-values
+
 ```
 
 And thus, this is how we can associate parameters and arguments in a world of sets, and define shapes that can be recognized as functions.
